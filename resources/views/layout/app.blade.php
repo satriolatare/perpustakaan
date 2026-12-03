@@ -14,8 +14,10 @@
         <nav class="navbar">
             <div class="nav-left">
                 <a class="brand" href="{{ route('beranda') }}">📚 Perpustakaan</a>
+                <a class="nav-link" href="{{ route('katalog.index') }}">Katalog</a>
                 @if (auth()->user()->role === 'admin')
                     <a class="nav-link" href="{{ route('kategori.index') }}">Kategori</a>
+                    <a class="nav-link" href="{{ route('buku.index') }}">Buku</a>
                 @endif
             </div>
             <div class="nav-right">
