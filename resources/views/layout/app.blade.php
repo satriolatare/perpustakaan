@@ -1,16 +1,23 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Perpustakaan')</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
+
 <body class="@yield('body-class')">
 
     @auth
         <nav class="navbar">
-            <a class="brand" href="{{ route('beranda') }}">📚 Perpustakaan</a>
+            <div class="nav-left">
+                <a class="brand" href="{{ route('beranda') }}">📚 Perpustakaan</a>
+                @if (auth()->user()->role === 'admin')
+                    <a class="nav-link" href="{{ route('kategori.index') }}">Kategori</a>
+                @endif
+            </div>
             <div class="nav-right">
                 <span class="nav-user">
                     {{ auth()->user()->name }}
@@ -33,4 +40,5 @@
     </main>
 
 </body>
+
 </html>

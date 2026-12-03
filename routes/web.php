@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\KategoriController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -19,10 +20,17 @@ Route::middleware('auth')->group(function () {
         return view('beranda');
     })->name('beranda');
 
-    // Hanya admin (rute uji untuk middleware role)
+    // Khusus admin
     Route::middleware('role:admin')->group(function () {
-        Route::get('/admin/tes', function () {
-            return 'Selamat datang, Admin!';
-        })->name('admin.tes');
+
+        Route::prefix('kategori')->group(function () {
+            Route::get('/', [KategoriController::class, 'index'])->name('kategori.index');
+            Route::get('/create', [KategoriController::class, 'create'])->name('kategori.create');
+            Route::post('/', [KategoriController::class, 'store'])->name('kategori.store');
+            Route::get('/{kategori}/edit', [KategoriController::class, 'edit'])->name('kategori.edit');
+            Route::put('/{kategori}', [KategoriController::class, 'update'])->name('kategori.update');
+            Route::delete('/{kategori}', [KategoriController::class, 'destroy'])->name('kategori.destroy');
+        });
+
     });
 });

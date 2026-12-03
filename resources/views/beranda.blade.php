@@ -6,7 +6,7 @@
         <p class="muted">Anda masuk sebagai <strong>{{ auth()->user()->role }}</strong>.</p>
 
         @if (auth()->user()->role === 'admin')
-            <a href="{{ route('admin.tes') }}" class="btn btn-primary">Halaman khusus admin (uji)</a>
+            <a href="{{ route('kategori.index') }}" class="btn btn-primary">Kelola Kategori</a>
         @endif
     </div>
 @endsection
